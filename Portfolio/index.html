@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lee Kai Yang — Game Designer & Developer</title>
+<title>Lee Kai Yang — Unity Gameplay Programmer</title>
+<meta name="description" content="Portfolio of Lee Kai Yang, NYP Diploma in Game Development & Technology graduate and Unity / C# gameplay programmer.">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -16,7 +17,7 @@
     --accent3: #ffe94d;
     --accent4: #a0ff60;
     --text: #c8cfe8;
-    --muted: #556080;
+    --muted: #7a86a8;
     --white: #eef1ff;
     --glow: 0 0 20px rgba(0,240,255,0.25);
     --font-display: 'Orbitron', sans-serif;
@@ -25,7 +26,6 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -37,23 +37,15 @@
     overflow-x: hidden;
   }
 
-  /* ── SCANLINE OVERLAY ── */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0,0,0,0.08) 2px,
-      rgba(0,0,0,0.08) 4px
-    );
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
     pointer-events: none;
     z-index: 9999;
   }
 
-  /* ── GRID BACKGROUND ── */
   body::after {
     content: '';
     position: fixed;
@@ -79,7 +71,6 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
-
   .nav-logo {
     font-family: var(--font-display);
     font-size: 0.75rem;
@@ -87,14 +78,9 @@
     letter-spacing: 0.2em;
     color: var(--accent);
     text-transform: uppercase;
+    text-decoration: none;
   }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
   .nav-links a {
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -104,7 +90,6 @@
     text-transform: uppercase;
     transition: color 0.2s;
   }
-
   .nav-links a:hover { color: var(--accent); }
 
   /* ── HERO ── */
@@ -117,8 +102,8 @@
     justify-content: center;
     padding: 8rem 4rem 4rem;
     overflow: hidden;
+    max-width: none;
   }
-
   .hero-tag {
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -129,7 +114,6 @@
     opacity: 0;
     animation: fadeUp 0.6s ease forwards 0.2s;
   }
-
   .hero-name {
     font-family: var(--font-display);
     font-size: clamp(3rem, 8vw, 7rem);
@@ -141,12 +125,7 @@
     opacity: 0;
     animation: fadeUp 0.6s ease forwards 0.35s;
   }
-
-  .hero-name span {
-    color: var(--accent);
-    text-shadow: 0 0 40px rgba(0,240,255,0.5);
-  }
-
+  .hero-name span { color: var(--accent); text-shadow: 0 0 40px rgba(0,240,255,0.5); }
   .hero-role {
     font-family: var(--font-display);
     font-size: clamp(1rem, 2.5vw, 1.5rem);
@@ -158,25 +137,23 @@
     opacity: 0;
     animation: fadeUp 0.6s ease forwards 0.5s;
   }
-
   .hero-desc {
-    max-width: 540px;
+    max-width: 600px;
     margin-top: 2rem;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     color: var(--text);
     font-weight: 300;
     opacity: 0;
     animation: fadeUp 0.6s ease forwards 0.65s;
   }
-
   .hero-cta {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 2.5rem;
     opacity: 0;
     animation: fadeUp 0.6s ease forwards 0.8s;
   }
-
   .btn {
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -188,31 +165,11 @@
     transition: all 0.2s;
     cursor: pointer;
   }
+  .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn-primary:hover { background: transparent; color: var(--accent); box-shadow: var(--glow); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-  }
-
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--accent);
-    box-shadow: var(--glow);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--border);
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Big decorative text */
   .hero-bg-text {
     position: absolute;
     right: -2rem;
@@ -228,6 +185,27 @@
     line-height: 1;
   }
 
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #4cff91;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.95s;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    background: #4cff91;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #4cff91;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
   /* ── SECTIONS ── */
   section {
     position: relative;
@@ -236,7 +214,6 @@
     max-width: 1200px;
     margin: 0 auto;
   }
-
   .section-label {
     font-family: var(--font-mono);
     font-size: 0.68rem;
@@ -245,7 +222,6 @@
     color: var(--accent2);
     margin-bottom: 0.5rem;
   }
-
   .section-title {
     font-family: var(--font-display);
     font-size: clamp(1.6rem, 4vw, 2.8rem);
@@ -255,12 +231,41 @@
     letter-spacing: 0.04em;
     margin-bottom: 3rem;
   }
-
   .section-divider {
     width: 100%;
     height: 1px;
     background: linear-gradient(90deg, var(--accent) 0%, transparent 60%);
     margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .about-text p { margin-bottom: 1rem; font-weight: 300; font-size: 0.98rem; }
+  .about-text strong { color: var(--white); font-weight: 500; }
+  .stat-list { display: grid; gap: 1rem; }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1.1rem 1.4rem;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--white);
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   /* ── SKILLS ── */
@@ -269,7 +274,6 @@
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.5rem;
   }
-
   .skill-card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -278,7 +282,6 @@
     overflow: hidden;
     transition: border-color 0.2s, transform 0.2s;
   }
-
   .skill-card::before {
     content: '';
     position: absolute;
@@ -289,10 +292,8 @@
     transform-origin: left;
     transition: transform 0.3s ease;
   }
-
   .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
   .skill-card:hover::before { transform: scaleX(1); }
-
   .skill-card-title {
     font-family: var(--font-display);
     font-size: 0.6rem;
@@ -301,13 +302,7 @@
     color: var(--accent);
     margin-bottom: 1rem;
   }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .tag {
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -319,30 +314,18 @@
   }
 
   /* ── PROJECTS ── */
-  .projects-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-
+  .projects-list { display: flex; flex-direction: column; gap: 3rem; }
   .project-card {
     background: var(--panel);
     border: 1px solid var(--border);
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 0;
     overflow: hidden;
-    transition: border-color 0.2s, transform 0.2s;
+    transition: border-color 0.2s;
   }
-
-  .project-card:hover {
-    border-color: var(--accent);
-    transform: translateX(4px);
-  }
-
+  .project-card:hover { border-color: var(--accent); }
   .project-number {
     writing-mode: vertical-rl;
-    text-orientation: mixed;
     transform: rotate(180deg);
     font-family: var(--font-display);
     font-size: 0.6rem;
@@ -356,24 +339,68 @@
     min-width: 36px;
     font-weight: 900;
   }
-
   .project-card:nth-child(2) .project-number { background: var(--accent2); }
-  .project-card:nth-child(3) .project-number { background: var(--accent3); color: var(--bg); }
-  .project-card:nth-child(4) .project-number { background: var(--accent4); color: var(--bg); }
+  .project-card:nth-child(3) .project-number { background: var(--accent3); }
+  .project-card:nth-child(4) .project-number { background: var(--accent4); }
+  .project-card:nth-child(5) .project-number { background: #b48cff; }
 
   .project-body {
-    padding: 1.8rem 2rem;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .project-media { display: flex; flex-direction: column; gap: 0.8rem; }
+  .media-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .media-frame img, .media-frame video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .media-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(0,240,255,0.12), transparent 60%),
+      radial-gradient(circle at 75% 70%, rgba(255,60,110,0.10), transparent 55%),
+      var(--bg2);
+    text-align: center;
+    padding: 1rem;
+  }
+  .media-frame.missing .media-fallback { display: flex; }
+  .media-frame.missing img { display: none; }
+  .media-fallback .mf-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .media-fallback .mf-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .media-caption {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
   }
 
-  .project-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.8rem;
-  }
-
+  .project-header { margin-bottom: 0.8rem; }
   .project-title {
     font-family: var(--font-display);
     font-size: 1.1rem;
@@ -382,13 +409,14 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
-
-  .project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+  .project-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-top: 0.3rem;
+    letter-spacing: 0.06em;
   }
-
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
   .tech-tag {
     font-family: var(--font-mono);
     font-size: 0.65rem;
@@ -397,51 +425,43 @@
     color: var(--muted);
     letter-spacing: 0.05em;
   }
-
   .project-desc {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--text);
     font-weight: 300;
-    margin-bottom: 1.2rem;
-    line-height: 1.7;
+    margin: 1rem 0 1.2rem;
   }
-
-  .project-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+  .detail-block { margin-bottom: 1rem; }
+  .detail-label {
+    font-family: var(--font-display);
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.4rem;
   }
-
+  .detail-block p { font-size: 0.86rem; font-weight: 300; }
+  .project-features { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
   .project-features li {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 300;
+    color: var(--text);
     padding-left: 1.2rem;
     position: relative;
   }
-
-  .project-features li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-
+  .project-features li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
   .project-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    margin-top: 1rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--accent);
     text-decoration: none;
     letter-spacing: 0.1em;
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s;
   }
-
   .project-link:hover { border-color: var(--accent); }
 
   /* ── EXPERIENCE ── */
@@ -453,7 +473,6 @@
     grid-template-columns: 1fr auto;
     gap: 0.5rem;
   }
-
   .exp-role {
     font-family: var(--font-display);
     font-size: 1rem;
@@ -462,22 +481,8 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
-
-  .exp-company {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--accent);
-    margin-top: 0.2rem;
-  }
-
-  .exp-date {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--muted);
-    text-align: right;
-    white-space: nowrap;
-  }
-
+  .exp-company { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-top: 0.2rem; }
+  .exp-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-align: right; white-space: nowrap; }
   .exp-bullets {
     grid-column: 1 / -1;
     list-style: none;
@@ -486,29 +491,11 @@
     flex-direction: column;
     gap: 0.4rem;
   }
-
-  .exp-bullets li {
-    font-size: 0.88rem;
-    color: var(--text);
-    font-weight: 300;
-    padding-left: 1.2rem;
-    position: relative;
-  }
-
-  .exp-bullets li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--muted);
-  }
+  .exp-bullets li { font-size: 0.88rem; color: var(--text); font-weight: 300; padding-left: 1.2rem; position: relative; }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--muted); }
 
   /* ── EDUCATION ── */
-  .edu-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-  }
-
+  .edu-list { display: flex; flex-direction: column; gap: 1.2rem; }
   .edu-item {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -519,9 +506,7 @@
     background: var(--panel);
     transition: border-color 0.2s;
   }
-
   .edu-item:hover { border-color: var(--muted); }
-
   .edu-degree {
     font-family: var(--font-display);
     font-size: 0.85rem;
@@ -530,60 +515,27 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
-
-  .edu-school {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    margin-top: 0.3rem;
-  }
-
-  .edu-modules {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 0.4rem;
-    font-weight: 300;
-  }
-
-  .edu-year {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--muted);
-    white-space: nowrap;
-    padding-top: 0.2rem;
-  }
+  .edu-school { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-top: 0.3rem; }
+  .edu-modules { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; font-weight: 300; }
+  .edu-year { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; padding-top: 0.2rem; }
 
   /* ── CONTACT ── */
-  #contact {
-    border-top: 1px solid var(--border);
-    text-align: center;
-    padding: 5rem 4rem;
-  }
-
+  #contact { border-top: 1px solid var(--border); text-align: center; padding: 5rem 4rem; max-width: none; }
   .contact-email {
     font-family: var(--font-display);
-    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-size: clamp(1.1rem, 3vw, 2rem);
     font-weight: 600;
     color: var(--accent);
     letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;
     transition: text-shadow 0.2s;
+    word-break: break-all;
   }
+  .contact-email:hover { text-shadow: 0 0 30px rgba(0,240,255,0.6); }
+  .contact-meta { margin-top: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.12em; }
+  .contact-actions { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-  .contact-email:hover {
-    text-shadow: 0 0 30px rgba(0,240,255,0.6);
-  }
-
-  .contact-meta {
-    margin-top: 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.15em;
-  }
-
-  /* ── FOOTER ── */
   footer {
     position: relative;
     z-index: 1;
@@ -592,77 +544,40 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
   }
+  footer span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; }
 
-  footer span {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--muted);
-    letter-spacing: 0.1em;
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, section, #contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+    footer { padding: 1.5rem; }
+    .about-grid, .project-body { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-number { writing-mode: horizontal-tb; transform: none; padding: 0.5rem 1rem; justify-content: flex-start; }
+    .experience-card, .edu-item { grid-template-columns: 1fr; }
+    .exp-date { text-align: left; }
   }
-
-  /* ── STATUS BADGE ── */
-  .status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: #4cff91;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-top: 2rem;
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards 0.95s;
-  }
-
-  .status-dot {
-    width: 7px; height: 7px;
-    background: #4cff91;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #4cff91;
-    animation: pulse 1.5s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── FULL WIDTH WRAPPER ── */
-  .full-width {
-    max-width: none;
-    padding-left: 4rem;
-    padding-right: 4rem;
-  }
-
-  /* ── SCROLL SECTIONS FADE IN ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
-
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">KY // Portfolio</div>
+  <a href="#hero" class="nav-logo">KY // Portfolio</a>
   <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -670,67 +585,64 @@
 </nav>
 
 <!-- HERO -->
-<section id="hero" style="max-width:none; padding: 8rem 4rem 4rem;">
+<section id="hero">
   <div class="hero-bg-text">DEV</div>
-  <div class="hero-tag">// Game Designer &amp; Developer</div>
+  <div class="hero-tag">// Unity Gameplay Programmer</div>
   <h1 class="hero-name">Lee<br><span>Kai Yang</span></h1>
-  <p class="hero-role">Unity · Unreal · C# · C++</p>
+  <p class="hero-role">Unity · C# · C++</p>
   <p class="hero-desc">
-    Second-year Diploma student in Game Development &amp; Technology at Nanyang Polytechnic.
-    I build gameplay systems, AI behaviours, and physics-driven mechanics — from 2D Unity projects
-    to custom C++ simulations built without a commercial engine.
+    Graduate of the Diploma in Game Development &amp; Technology at Nanyang Polytechnic.
+    I build gameplay systems, game AI and physics-driven mechanics in Unity and C#, and I ship
+    playable builds that anyone can try in their browser.
   </p>
   <div class="status-badge">
     <span class="status-dot"></span>
-    Open to internships &amp; collaborations
+    Available for full-time Unity developer roles
   </div>
   <div class="hero-cta">
     <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="https://kaiyang2006.itch.io" target="_blank" rel="noopener" class="btn btn-ghost">Play My Games on itch.io</a>
     <a href="#contact" class="btn btn-ghost">Get In Touch</a>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
+<!-- ABOUT -->
+<section id="about">
   <div class="reveal">
-    <div class="section-label">// 01 — Capabilities</div>
-    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="section-label">// 01 — About Me</div>
+    <h2 class="section-title">What I Bring</h2>
     <div class="section-divider"></div>
   </div>
-  <div class="skills-grid reveal">
-    <div class="skill-card">
-      <div class="skill-card-title">Programming Languages</div>
-      <div class="skill-tags">
-        <span class="tag">C++</span>
-        <span class="tag">C#</span>
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JSON</span>
-        <span class="tag">MySQL</span>
-      </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm a <strong>gameplay programmer</strong> with a Diploma in Game Development &amp; Technology from
+        Nanyang Polytechnic. My strength is turning game ideas into <strong>clean, modular C# code in Unity</strong>:
+        player controllers, physics, enemy behaviour, pickups and UI.
+      </p>
+      <p>
+        I care about code that a team can maintain. I split behaviours into reusable components,
+        use <strong>UnityEvents for loose coupling</strong>, and expose gameplay values in the Inspector so
+        designers can tune the game without touching code.
+      </p>
+      <p>
+        Outside Unity, I have written <strong>BFS and DFS pathfinding and state-machine AI from scratch in C++</strong>,
+        which gave me a solid grounding in data structures and algorithms. Three years of part-time
+        retail work taught me to stay calm, careful and reliable under pressure.
+      </p>
     </div>
-    <div class="skill-card">
-      <div class="skill-card-title">Game Engines</div>
-      <div class="skill-tags">
-        <span class="tag">Unity</span>
-        <span class="tag">Unreal Engine</span>
+    <div class="stat-list">
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Featured game projects</div>
       </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-card-title">Dev Tools</div>
-      <div class="skill-tags">
-        <span class="tag">Visual Studio 2022</span>
-        <span class="tag">VS Code</span>
-        <span class="tag">GitHub</span>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Playable builds published on itch.io</div>
       </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-card-title">Soft Skills</div>
-      <div class="skill-tags">
-        <span class="tag">Problem Solving</span>
-        <span class="tag">Team Collaboration</span>
-        <span class="tag">Open to Criticism</span>
-        <span class="tag">Self-Directed Learning</span>
+      <div class="stat">
+        <div class="stat-num">3 yrs</div>
+        <div class="stat-label">Part-time work experience</div>
       </div>
     </div>
   </div>
@@ -745,129 +657,296 @@
   </div>
   <div class="projects-list">
 
-    <!-- Project 1 -->
-    <div class="project-card reveal">
+    <!-- Project 1: Racing -->
+    <article class="project-card reveal">
       <div class="project-number">PROJECT 01</div>
       <div class="project-body">
-        <div class="project-header">
-          <div class="project-title">2D Physics Shooter</div>
-          <div class="project-tech">
-            <span class="tech-tag">Unity</span>
-            <span class="tech-tag">C#</span>
-            <span class="tech-tag">2D Physics</span>
-            <span class="tech-tag">Particle Effects</span>
+        <div class="project-media">
+          <div class="media-frame">
+            <!-- Replace with a screenshot or short gameplay GIF/video saved as images/racing.png -->
+            <img src="images/racing.png" alt="Top-down racing game: player car dodging enemy cars on the road" onerror="this.parentElement.classList.add('missing')">
+            <div class="media-fallback"><div class="mf-title">Top-Down Racer</div><div class="mf-sub">Unity · C#</div></div>
+          </div>
+          <div class="media-caption">Endless top-down racer with fuel, turbo and bomb pickups</div>
+          <a href="https://kaiyang2006.itch.io/racinggame" target="_blank" rel="noopener" class="project-link">▸ Play in browser on itch.io</a>
+        </div>
+        <div>
+          <div class="project-header">
+            <div class="project-title">Top-Down Racing Game</div>
+            <div class="project-meta">Individual project · Gameplay programming</div>
+            <div class="project-tech">
+              <span class="tech-tag">Unity</span>
+              <span class="tech-tag">C#</span>
+              <span class="tech-tag">OOP</span>
+              <span class="tech-tag">UnityEvents</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            An endless racer where the player steers through traffic, manages fuel and uses turbo boosts
+            and bombs to survive as long as possible.
+          </p>
+          <div class="detail-block">
+            <div class="detail-label">My Role &amp; Process</div>
+            <ul class="project-features">
+              <li>Programmed WASD driving controls, with a Left Shift turbo that changes both car speed and road scroll speed</li>
+              <li>Built a fuel system that drains over time and refills from pickups, adding risk-and-reward decisions</li>
+              <li>Spawned enemy cars with randomised speeds and used directional collision checks to decide outcomes</li>
+              <li>Connected systems through UnityEvents, so no component depends directly on another</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Result</div>
+            <p>Published a complete, playable WebGL build on itch.io. All gameplay values are exposed in the Inspector, so balancing changes take seconds instead of code edits.</p>
           </div>
         </div>
-        <p class="project-desc">
-          A 2D Unity game built from scratch featuring a player with physics-based movement, a mouse-aimed
-          turret, projectile shooting, spring pads, and firework particle effects on bullet impact.
-        </p>
-        <ul class="project-features">
-          <li>Physics-based movement using Rigidbody2D with ground tangent detection for slope traversal</li>
-          <li>Mouse-aimed turret calculating rotation toward cursor using world-space vectors</li>
-          <li>Bullet physics with area-of-effect force and firework particle system on collision</li>
-          <li>Spring pad mechanic that launches the player on contact</li>
-          <li>Modular script design — each behaviour is a separate, reusable component</li>
-        </ul>
       </div>
-    </div>
+    </article>
 
-    <!-- Project 2 -->
-    <div class="project-card reveal">
+    <!-- Project 2: Tower Defence -->
+    <article class="project-card reveal">
       <div class="project-number">PROJECT 02</div>
       <div class="project-body">
-        <div class="project-header">
-          <div class="project-title">Top-Down Racing Game</div>
-          <div class="project-tech">
-            <span class="tech-tag">Unity</span>
-            <span class="tech-tag">C#</span>
-            <span class="tech-tag">OOP</span>
-            <span class="tech-tag">Data-Driven Design</span>
+        <div class="project-media">
+          <div class="media-frame">
+            <!-- Replace with images/tower-defence.png -->
+            <img src="images/tower-defence.png" alt="Singapore-themed tower defence game with towers defending a path" onerror="this.parentElement.classList.add('missing')">
+            <div class="media-fallback"><div class="mf-title">SG Tower Defence</div><div class="mf-sub">Unity · Team Project</div></div>
+          </div>
+          <div class="media-caption">A local Singaporean twist on the classic tower defence genre</div>
+          <a href="https://kaiyang2006.itch.io/sg-tower-defence" target="_blank" rel="noopener" class="project-link">▸ Play in browser on itch.io</a>
+        </div>
+        <div>
+          <div class="project-header">
+            <div class="project-title">SG Tower Defence</div>
+            <div class="project-meta">Team project · Programmer</div>
+            <div class="project-tech">
+              <span class="tech-tag">Unity</span>
+              <span class="tech-tag">C#</span>
+              <span class="tech-tag">2D</span>
+              <span class="tech-tag">HTML5 / WebGL</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            A Singapore-themed tower defence game in which players place towers strategically to stop
+            waves of enemies.
+          </p>
+          <div class="detail-block">
+            <div class="detail-label">My Role &amp; Process</div>
+            <ul class="project-features">
+              <li>Worked with a team to plan the game, split tasks and combine everyone's work into one build</li>
+              <li>Implemented classic tower defence wave mechanics in Unity with C#</li>
+              <li>Helped shape the Singapore-themed setting, art direction and design</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Result</div>
+            <p>Released as a browser-playable HTML5 game on itch.io, showing that I can work in a team and see a project through to a shipped build.</p>
           </div>
         </div>
-        <p class="project-desc">
-          A top-down endless racer with player-controlled car movement, enemy vehicles, a fuel system,
-          turbo boost, and bomb pickups. Designed with loose coupling and modular architecture.
-        </p>
-        <ul class="project-features">
-          <li>WASD controls with Left Shift turbo boost affecting speed and road animation</li>
-          <li>Fuel system depleting over time; pickups restore fuel and animation</li>
-          <li>Enemy cars with randomised velocity and directional collision detection</li>
-          <li>Loose coupling via UnityEvents — no hard dependencies between components</li>
-          <li>All gameplay values exposed in the inspector for rapid iteration</li>
-        </ul>
-        <a href="https://kaiyang2006.itch.io/racinggame" target="_blank" class="project-link">
-          ▸ Play on itch.io
-        </a>
       </div>
-    </div>
+    </article>
 
-    <!-- Project 3 -->
-    <div class="project-card reveal">
+    <!-- Project 3: Physics Shooter -->
+    <article class="project-card reveal">
       <div class="project-number">PROJECT 03</div>
       <div class="project-body">
-        <div class="project-header">
-          <div class="project-title">AI Police &amp; Robbers</div>
-          <div class="project-tech">
-            <span class="tech-tag">C++</span>
-            <span class="tech-tag">Pathfinding</span>
-            <span class="tech-tag">State Machines</span>
-            <span class="tech-tag">BFS / DFS</span>
-            <span class="tech-tag">Maze Generation</span>
+        <div class="project-media">
+          <div class="media-frame">
+            <!-- Replace with images/physics-shooter.png -->
+            <img src="images/physics-shooter.png" alt="2D physics shooter with mouse-aimed turret and firework particle effects" onerror="this.parentElement.classList.add('missing')">
+            <div class="media-fallback"><div class="mf-title">2D Physics Shooter</div><div class="mf-sub">Unity · Rigidbody2D</div></div>
+          </div>
+          <div class="media-caption">Physics-based movement, aiming and firework impact effects</div>
+          <a href="https://kaiyang2006.itch.io/physics-2d-shooter" target="_blank" rel="noopener" class="project-link">▸ Play in browser on itch.io</a>
+        </div>
+        <div>
+          <div class="project-header">
+            <div class="project-title">2D Physics Shooter</div>
+            <div class="project-meta">Individual project · Gameplay &amp; physics programming</div>
+            <div class="project-tech">
+              <span class="tech-tag">Unity</span>
+              <span class="tech-tag">C#</span>
+              <span class="tech-tag">2D Physics</span>
+              <span class="tech-tag">Particle Systems</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            A 2D game built from scratch, with a physics-driven player, a mouse-aimed turret, projectiles,
+            spring pads and firework particle effects.
+          </p>
+          <div class="detail-block">
+            <div class="detail-label">My Role &amp; Process</div>
+            <ul class="project-features">
+              <li>Built Rigidbody2D movement with ground-tangent detection so the player moves smoothly up and down slopes</li>
+              <li>Calculated turret rotation towards the cursor using world-space vectors</li>
+              <li>Added area-of-effect force and a firework particle system when bullets hit</li>
+              <li>Created spring pads that launch the player on contact</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Result</div>
+            <p>A responsive, physics-driven game published as a browser build on itch.io, in which each behaviour is a separate, reusable component that can be dropped into other projects.</p>
           </div>
         </div>
-        <p class="project-desc">
-          A custom C++ game AI simulation built without a commercial engine. Cops and thieves navigate a
-          procedurally generated maze — cops chase via state-machine AI, thieves steal diamonds and escape.
-        </p>
-        <ul class="project-features">
-          <li>Procedurally generated maze using a seeded algorithm — unique layout every run</li>
-          <li>Cop AI with Wander, Chase, and Attack states transitioning on thief proximity</li>
-          <li>Thief AI pathfinding to diamonds while avoiding cops, tracking individual loot</li>
-          <li>BFS and DFS pathfinding implemented from scratch in C++</li>
-          <li>Fog-of-war exploration — agents only know cells they have visited</li>
-        </ul>
       </div>
-    </div>
+    </article>
 
-    <!-- Project 4 -->
-    <div class="project-card reveal">
+    <!-- Project 4: 3D Combo Fighter -->
+    <article class="project-card reveal">
       <div class="project-number">PROJECT 04</div>
       <div class="project-body">
-        <div class="project-header">
-          <div class="project-title">SG Tower Defence</div>
-          <div class="project-tech">
-            <span class="tech-tag">Unity</span>
-            <span class="tech-tag">C#</span>
-            <span class="tech-tag">2D</span>
-            <span class="tech-tag">Strategy</span>
-            <span class="tech-tag">Group Project</span>
+        <div class="project-media">
+          <div class="media-frame">
+            <img src="images/3d-combo-fighter.png" alt="3D combo fighting game: masked wrestler facing two enemies in a test arena, with a health bar" onerror="this.parentElement.classList.add('missing')">
+            <div class="media-fallback"><div class="mf-title">3D Combo Fighter</div><div class="mf-sub">Unity · 3D</div></div>
+          </div>
+          <div class="media-caption">3D brawler with combos, ragdoll physics and healing</div>
+          <a href="https://kaiyang2006.itch.io/3d-game-engine" target="_blank" rel="noopener" class="project-link">▸ Play in browser on itch.io</a>
+        </div>
+        <div>
+          <div class="project-header">
+            <div class="project-title">3D Combo Fighter</div>
+            <div class="project-meta">Individual project · 3D gameplay programming</div>
+            <div class="project-tech">
+              <span class="tech-tag">Unity</span>
+              <span class="tech-tag">C#</span>
+              <span class="tech-tag">3D</span>
+              <span class="tech-tag">Ragdoll Physics</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            A 3D Unity game with a simple combo fighting system, in which the player takes on enemy
+            characters in a test arena.
+          </p>
+          <div class="detail-block">
+            <div class="detail-label">My Role &amp; Process</div>
+            <ul class="project-features">
+              <li>Built a 3D player controller with WASD movement, jumping, crouching and sprinting</li>
+              <li>Programmed a left-click punch combo for fighting enemy characters</li>
+              <li>Added a health system with an on-screen health display and hold-to-heal</li>
+              <li>Implemented on-demand ragdoll physics and two switchable camera views</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Result</div>
+            <p>Published as a browser-playable build on itch.io, extending my Unity work from 2D into 3D character movement, combat and physics.</p>
           </div>
         </div>
-        <p class="project-desc">
-          A Singapore-themed tower defence game built in Unity as a group project. Players defend against
-          waves of enemies using strategically placed towers — with a local Singaporean twist on the classic genre.
-          Playable in browser.
-        </p>
-        <ul class="project-features">
-          <li>Singapore-themed setting, art, and design direction</li>
-          <li>Classic tower defence wave mechanics built in Unity</li>
-          <li>Developed collaboratively as a team project</li>
-          <li>Deployed as a browser-playable HTML5 game</li>
-        </ul>
-        <a href="https://kaiyang2006.itch.io/sg-tower-defence" target="_blank" class="project-link">
-          ▸ Play on itch.io
-        </a>
+      </div>
+    </article>
+
+    <!-- Project 5: AI -->
+    <article class="project-card reveal">
+      <div class="project-number">PROJECT 05</div>
+      <div class="project-body">
+        <div class="project-media">
+          <div class="media-frame">
+            <!-- Replace with images/ai-maze.png -->
+            <img src="images/ai-maze.png" alt="C++ maze simulation with cop and thief AI agents" onerror="this.parentElement.classList.add('missing')">
+            <div class="media-fallback"><div class="mf-title">AI Police &amp; Robbers</div><div class="mf-sub">C++ · No engine</div></div>
+          </div>
+          <div class="media-caption">Procedural maze with state-machine cops and pathfinding thieves</div>
+        </div>
+        <div>
+          <div class="project-header">
+            <div class="project-title">AI Police &amp; Robbers</div>
+            <div class="project-meta">Individual project · Game AI programming</div>
+            <div class="project-tech">
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">State Machines</span>
+              <span class="tech-tag">BFS / DFS</span>
+              <span class="tech-tag">Procedural Generation</span>
+            </div>
+          </div>
+          <p class="project-desc">
+            A game AI simulation written in C++ without a commercial engine. Cops hunt thieves through a
+            procedurally generated maze while thieves steal diamonds and try to escape.
+          </p>
+          <div class="detail-block">
+            <div class="detail-label">My Role &amp; Process</div>
+            <ul class="project-features">
+              <li>Generated a new maze layout every run using a seeded algorithm</li>
+              <li>Designed cop AI with Wander, Chase and Attack states that switch based on how close a thief is</li>
+              <li>Wrote BFS and DFS pathfinding from scratch so thieves reach diamonds while avoiding cops</li>
+              <li>Added fog of war, so each agent only knows the cells it has visited</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label">Result</div>
+            <p>A working AI sandbox that deepened my understanding of data structures, algorithms and how game AI makes decisions.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">// 03 — Capabilities</div>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-title">Programming</div>
+      <div class="skill-tags">
+        <span class="tag">C#</span>
+        <span class="tag">C++</span>
+        <span class="tag">OOP</span>
+        <span class="tag">Data Structures &amp; Algorithms</span>
+        <span class="tag">JSON</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">HTML / CSS</span>
       </div>
     </div>
-
+    <div class="skill-card">
+      <div class="skill-card-title">Game Development</div>
+      <div class="skill-tags">
+        <span class="tag">Unity</span>
+        <span class="tag">Unreal Engine</span>
+        <span class="tag">Gameplay Systems</span>
+        <span class="tag">Game AI</span>
+        <span class="tag">2D Physics</span>
+        <span class="tag">UI</span>
+        <span class="tag">WebGL Builds</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Tools</div>
+      <div class="skill-tags">
+        <span class="tag">Visual Studio 2022</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Git &amp; GitHub</span>
+        <span class="tag">itch.io</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Attention to Detail</span>
+        <span class="tag">Receptive to Feedback</span>
+        <span class="tag">Self-Directed Learning</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">English — Native</span>
+        <span class="tag">Mandarin — Conversational</span>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="reveal">
-    <div class="section-label">// 03 — Work History</div>
+    <div class="section-label">// 04 — Work History</div>
     <h2 class="section-title">Experience</h2>
     <div class="section-divider"></div>
   </div>
@@ -876,12 +955,12 @@
       <div class="exp-role">Part-Time Cashier</div>
       <div class="exp-company">Kiddy Palace</div>
     </div>
-    <div class="exp-date">~2022 – ~2025</div>
+    <div class="exp-date">2022 – 2025</div>
     <ul class="exp-bullets">
-      <li>Operated cash register handling cash and card transactions in a high-traffic retail environment.</li>
-      <li>Provided attentive customer service, assisting shoppers with product enquiries and in-store navigation.</li>
-      <li>Maintained composure and efficiency during peak periods, ensuring minimal wait times.</li>
-      <li>Demonstrated reliability and commitment over 3 years of consistent part-time service.</li>
+      <li>Processed cash and card payments accurately in a busy retail store.</li>
+      <li>Helped customers with product enquiries and finding items in the store.</li>
+      <li>Kept queues moving and stayed calm during peak periods.</li>
+      <li>Worked reliably for three years while studying full time.</li>
     </ul>
   </div>
 </section>
@@ -889,7 +968,7 @@
 <!-- EDUCATION -->
 <section id="education">
   <div class="reveal">
-    <div class="section-label">// 04 — Academic Background</div>
+    <div class="section-label">// 05 — Academic Background</div>
     <h2 class="section-title">Education</h2>
     <div class="section-divider"></div>
   </div>
@@ -898,9 +977,9 @@
       <div>
         <div class="edu-degree">Diploma in Game Development &amp; Technology</div>
         <div class="edu-school">Nanyang Polytechnic</div>
-        <div class="edu-modules">Game Systems Design · UI/UX · AI for Games · Multiplayer Systems · VR/AR Development</div>
+        <div class="edu-modules">Relevant modules: Game Systems Design · AI for Games · Multiplayer Systems · UI/UX · VR/AR Development</div>
       </div>
-      <div class="edu-year">Expected 2027</div>
+      <div class="edu-year">Graduated 2027</div>
     </div>
     <div class="edu-item reveal">
       <div>
@@ -909,35 +988,27 @@
       </div>
       <div class="edu-year">2022</div>
     </div>
-    <div class="edu-item reveal">
-      <div>
-        <div class="edu-degree">Primary School Leaving Examination (PSLE)</div>
-        <div class="edu-school">Marsiling Primary School</div>
-      </div>
-      <div class="edu-year">2018</div>
-    </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" style="max-width:none; text-align:center;" class="reveal">
-  <div class="section-label" style="justify-content:center; display:block;">// 05 — Get In Touch</div>
+<section id="contact" class="reveal">
+  <div class="section-label">// 06 — Get In Touch</div>
   <h2 class="section-title" style="margin-bottom:1.5rem;">Let's Connect</h2>
   <a href="mailto:leekaiyang50@gmail.com" class="contact-email">leekaiyang50@gmail.com</a>
-  <p class="contact-meta">+65 8897 9404 · Singapore · Open to internships &amp; game dev collaborations</p>
-  <div style="margin-top:2rem;">
-    <a href="mailto:leekaiyang50@gmail.com" class="btn btn-primary" style="text-decoration:none;">Send a Message</a>
+  <p class="contact-meta">+65 8897 9404 · Singapore · Available for full-time roles</p>
+  <div class="contact-actions">
+    <a href="mailto:leekaiyang50@gmail.com" class="btn btn-primary">Send a Message</a>
+    <a href="https://kaiyang2006.itch.io" target="_blank" rel="noopener" class="btn btn-ghost">itch.io</a>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <span>© 2025 Lee Kai Yang</span>
-  <span>Game Designer &amp; Developer // Singapore</span>
+  <span>© 2027 Lee Kai Yang</span>
+  <span>Unity Gameplay Programmer // Singapore</span>
 </footer>
 
 <script>
-  // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
